@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abyroi School Aktobe</title>
+    <style>
+        /* Плавная прокрутка для всей страницы */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1b4d3e;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #555555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul a:hover {
+            color: #1b4d3e;
+        }
+
+        /* Переключатель языков */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            background: #f1f8e9;
+            padding: 4px;
+            border-radius: 15px;
+            border: 1px solid #e8f5e9;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555555;
+            cursor: pointer;
+            border-radius: 11px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background-color: #1b4d3e;
+            color: #ffffff;
+        }
+
+        .btn-call {
+            background-color: #1b4d3e;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-call:hover {
+            background-color: #143a2f;
+            transform: translateY(-2px);
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 180px 20px 100px 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #1b4d3e;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666666;
+            max-width: 700px;
+            margin: 0 auto 35px auto;
+        }
+
+        .btn-main {
+            background-color: #1b4d3e;
+            color: #ffffff;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(27, 77, 62, 0.3);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background-color: #143a2f;
+            box-shadow: 0 6px 20px rgba(27, 77, 62, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* Блок Направления обучения */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Отступ сверху при скролле по якорям, чтобы шапка не закрывала заголовок */
+            scroll-margin-top: 90px; 
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #1b4d3e;
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #1b4d3e;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            border-left: 5px solid #1b4d3e;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #1b4d3e;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        /* Расписание */
+        .schedule-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .schedule-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            overflow-x: auto;
+        }
+
+        .schedule-container h3 {
+            color: #1b4d3e;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-align: center;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        th {
+            background-color: #1b4d3e;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f8e9;
+        }
+
+        /* Форма связи */
+        .contact-wrapper {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555555;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #1b4d3e;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: #141414;
+            color: #ffffff;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-info h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-info p {
+            color: #aaaaaa;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 32px; }
+            .header-container { padding: 10px; }
+            .schedule-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="Abyroi.webp" alt="Abyroi School Logo">
+                <div class="logo-text">ABYROI SCHOOL</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#profiles" id="nav-prof">Варианты обучения</a></li>
+                    <li><a href="#schedule" id="nav-sched">Расписание</a></li>
+                    <li><a href="#contacts" id="nav-cont">Контакты</a></li>
+                    <li>
+                        <div class="lang-switcher">
+                            <button class="lang-btn active" onclick="changeLang('ru')">RU</button>
+                            <button class="lang-btn" onclick="changeLang('kz')">KZ</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <a href="tel:+77078861202" class="btn-call" id="btn-call-text">Позвонить</a>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <h1 id="hero-title">Abyroi School Aktobe — Школа Будущего</h1>
+        <p id="hero-desc">Качественное профильное образование в Актобе. Подготовка будущих лидеров, ученых и специалистов международного уровня.</p>
+        <a href="#contacts" class="btn-main" id="hero-btn">Записаться на экскурсию</a>
+    </section>
+
+    <!-- Варианты обучения -->
+    <section class="section" id="profiles">
+        <h2 class="section-title" id="prof-title">Профильные направления обучения</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <h3 id="p1-t">Физика — Математика</h3>
+                <p id="p1-d">Углубленное изучение точных наук для будущих инженеров, архитекторов и ученых.</p>
+            </div>
+            <div class="card">
+                <h3 id="p2-t">Информатика — Математика</h3>
+                <p id="p2-d">База для будущих IT-специалистов, программистов, аналитиков данных и разработчиков.</p>
+            </div>
+            <div class="card">
+                <h3 id="p3-t">География — Математика</h3>
+                <p id="p3-d">Профиль для тех, кто планирует развиваться в сфере экономики, логистики и геодезии.</p>
+            </div>
+            <div class="card">
+                <h3 id="p4-t">Биология — Химия</h3>
+                <p id="p4-d">Фундаментальная подготовка будущих медиков, фармацевтов и биотехнологов.</p>
+            </div>
+            <div class="card">
+                <h3 id="p5-t">Биология — География</h3>
+                <p id="p5-d">Направление для будущих экологов, специалистов агронома и исследователей окружающей среды.</p>
+            </div>
+            <div class="card">
+                <h3 id="p6-t">Всемирная история — Английский язык</h3>
+                <p id="p6-d">Гуманитарный профиль для будущих дипломатов, юристов, переводчиков и специалистов в международных отношениях.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание звонков -->
+    <section class="section" id="schedule">
+        <h2 class="section-title" id="sched-main-title">Расписание звонков</h2>
+        <div class="schedule-wrapper">
+            
+            <!-- Первая смена -->
+            <div class="schedule-container">
+                <h3 id="shift1-title">1 СМЕНА</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="th1-u">Урок</th>
+                            <th id="th1-v">Время проведения</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shift1-table">
+                        <!-- Заполняется из JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Вторая смена -->
+            <div class="schedule-container">
+                <h3>2 СМЕНА</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="th2-u">Урок</th>
+                            <th id="th2-v">Время проведения</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shift2-table">
+                        <!-- Заполняется из JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Контакты и Форма обратной связи -->
+    <section class="section" id="contacts">
+        <h2 class="section-title" id="form-title">Обратная связь</h2>
+        <div class="contact-wrapper">
+            <form action="https://api.web3forms.com/submit" method="POST" id="main-form">
+
+                <input type="hidden" name="access_key" value="4e950030-51d5-4b09-9834-cfa2348a96d2">
+                <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                <input type="hidden" name="subject" id="form-subject" value="Новая заявка с сайта Abyroi School">
+
+                <div class="form-group">
+                    <label for="name" id="lbl-name">Имя родителя</label>
+                    <input type="text" id="name" name="Имя_Родителя" required placeholder="Введите ваше имя">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" id="lbl-phone">Номер телефона</label>
+                    <input type="tel" id="phone" name="Телефон" required placeholder="+7 (707) 000-00-00">
+                </div>
+
+                <div class="form-group">
+                    <label for="message" id="lbl-msg">Ваш вопрос или комментарий</label>
+                    <textarea id="message" name="Вопрос_или_Комментарий" rows="5" style="resize: vertical;" placeholder="Напишите здесь интересующие вас вопросы..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-main" id="btn-submit" style="border: none; cursor: pointer; width: 100%;">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>ABYROI SCHOOL AKTOBE</h4>
+                <p id="foot-desc">Мы воспитываем лидеров нового поколения.</p>
+            </div>
+            <div class="footer-info">
+                <h4 id="foot-cont-title">Контакты</h4>
+                <p><strong id="foot-addr">Адрес:</strong> г. Актобе, район Астана, Улица Алмас Кылыш, 8</p>
+                <p><strong id="foot-phone">Телефон:</strong> +7 (707) 886-12-02</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипт переключения языков -->
+    <script>
+        const langData = {
+            ru: {
+                navProf: "Варианты обучения",
+                navSched: "Расписание",
+                navCont: "Контакты",
+                btnCall: "Позвонить",
+                heroTitle: "Abyroi School Aktobe — Школа Будущего",
+                heroDesc: "Качественное профильное образование в Актобе. Подготовка будущих лидеров, ученых и специалистов международного уровня.",
+                heroBtn: "Записаться на экскурсию",
+                profTitle: "Профильные направления обучения",
+                p1T: "Физика — Математика", p1D: "Углубленное изучение точных наук для будущих инженеров, архитекторов и ученых.",
+                p2T: "Информатика — Математика", p2D: "База для будущих IT-специалистов, программистов, аналитиков данных и разработчиков.",
+                p3T: "География — Математика", p3D: "Профиль для тех, кто планирует развиваться в сфере экономики, логистики и геодезии.",
+                p4T: "Биология — Химия", p4D: "Фундаментальная подготовка будущих медиков, фармацевтов и биотехнологов.",
+                p5T: "Биология — География", p5D: "Направление для будущих экологов, специалистов агронома и исследователей окружающей среды.",
+                p6T: "Всемирная история — Английский язык", p6D: "Гуманитарный профиль для будущих дипломатов, юристов, переводчиков и специалистов в международных отношениях.",
+                schedMainTitle: "Расписание звонков",
+                shift1Title: "1 СМЕНА", shift2Title: "2 СМЕНА",
+                thU: "Урок", thV: "Время проведения",
+                lesson: "урок",
+                formTitle: "Обратная связь",
+                lblName: "Имя родителя", phName: "Введите ваше имя",
+                lblPhone: "Номер телефона", phPhone: "+7 (707) 000-00-00",
+                lblMsg: "Ваш вопрос или комментарий", phMsg: "Напишите здесь интересующие вас вопросы по поводу обучения, выбора профиля или стоимости...",
+                btnSubmit: "Отправить заявку",
+                alertMsg: "Заявка отправляется... Администрация школы свяжется с вами!",
+                subject: "Новая заявка с сайта Abyroi School",
+                footDesc: "Мы воспитываем лидеров нового поколения.",
+                footContTitle: "Контакты", footAddr: "Адрес:", footPhone: "Телефон:",
+                city: "г. Актобе, район Астана, Улица Алмас Кылыш, 8"
+            },
+            kz: {
+                navProf: "Оқу нұсқалары",
+                navSched: "Күн тартібі",
+                navCont: "Байланыс",
+                btnCall: "Қоңырау шалу",
+                heroTitle: "Abyroi School Aktobe — Болашақ Мектебі",
+                heroDesc: "Ақтөбедегі сапалы бейінді білім берегу. Болашақ көшбасшыларды, ғалымдарды және халықаралық деңгейдегі мамандарды дайындау.",
+                heroBtn: "Экскурсияға жазылу",
+                profTitle: "Бейінді оқыту бағыттары",
+                p1T: "Физика — Математика", p1D: "Болашақ инженерлер, сәулетшілер мен ғалымдар үшін дәл ғылымдарды тереңдетіп оқыту.",
+                p2T: "Информатика — Математика", p2D: "Болашақ IT-мамандары, бағдарламашылар, деректер аналитиктері мен әзірлеушілерге арналған база.",
+                p3T: "География — Математика", p3D: "Экономика, логистика және геодезия саласында дамуды жоспарлайтындарға арналған бейін.",
+                p4T: "Биология — Химия", p4D: "Болашақ дәрігерлерді, фармацевтерді және биотехнологтарды іргелі дайындау.",
+                p5T: "Биология — География", p5D: "Болашақ экологтар, агрономдар мен қоршаған ортаны зерттеушілерге арналған бағыт.",
+                p6T: "Дүниежүзі тарихы — Ағылшын тілі", p6D: "Болашақ дипломаттар, заңгерлер, аудармашылар және халықаралық қатынастар мамандарына арналған гуманитарлық бейін.",
+                schedMainTitle: "Қоңыраулар кестесі",
+                shift1Title: "1 АУЫСЫМ", shift2Title: "2 АУЫСЫМ",
+                thU: "Сабақ", thV: "Өткізілу уақыты",
+                lesson: "сабақ",
+                formTitle: "Кері байланыс",
+                lblName: "Ата-ананың аты-жөні", phName: "Атыңызды енгізіңіз",
+                lblPhone: "Телефон нөмірі", phPhone: "+7 (707) 000-00-00",
+                lblMsg: "Сұрағыңыз немесе пікіріңіз", phMsg: "Оқу, бейін таңдау немесе құны туралы өзіңізді қызықтыратын сұрақтарды осы жерге жазыңыз...",
+                btnSubmit: "Өтінім жіберу",
+                alertMsg: "Өтінім жіберілуде... Мектеп әкімшілігі сізбен байланысады!",
+                subject: "Abyroi School сайтынан жаңа өтінім",
+                footDesc: "Жаңа буын көшбасшыларын тәрбиелейміз.",
+                footContTitle: "Байланыс", footAddr: "Мекенжай:", footPhone: "Телефон:",
+                city: "Ақтөбе қ., Астана ауданы, Алмас Қылыш көшесі, 8"
+            }
+        };
+
+        const timeData = [
+            { lesson: 1, shift1: "09:00 – 09:45", shift2: "14:00 – 14:45" },
+            { lesson: 2, shift1: "09:50 – 10:35", shift2: "14:50 – 15:35" },
+            { lesson: 3, shift1: "10:40 – 11:25", shift2: "15:40 – 16:25" },
+            { lesson: 4, shift1: "11:40 – 12:25", shift2: "16:40 – 17:25" },
+            { lesson: 5, shift1: "12:30 – 13:15", shift2: "17:30 – 18:15" }
+        ];
+
+        function renderSchedules(lang) {
+            const word = langData[lang].lesson;
+            let html1 = "";
+            let html2 = "";
+            
+            timeData.forEach(t => {
+                html1 += `<tr><td>${t.lesson} ${word}</td><td>${t.shift1}</td></tr>`;
+                html2 += `<tr><td>${t.lesson} ${word}</td><td>${t.shift2}</td></tr>`;
+            });
+            
+            document.getElementById("shift1-table").innerHTML = html1;
+            document.getElementById("shift2-table").innerHTML = html2;
+        }
+
+        function changeLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase() === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const d = langData[lang];
+            
+            document.getElementById("nav-prof").innerText = d.navProf;
+            document.getElementById("nav-sched").innerText = d.navSched;
+            document.getElementById("nav-cont").innerText = d.navCont;
+            document.getElementById("btn-call-text").innerText = d.btnCall;
+            
+            document.getElementById("hero-title").innerText = d.heroTitle;
+            document.getElementById("hero-desc").innerText = d.heroDesc;
+            document.getElementById("hero-btn").innerText = d.heroBtn;
+            
+            document.getElementById("prof-title").innerText = d.profTitle;
+            document.getElementById("p1-t").innerText = d.p1T; document.getElementById("p1-d").innerText = d.p1D;
+            document.getElementById("p2-t").innerText = d.p2T; document.getElementById("p2-d").innerText = d.p2D;
+            document.getElementById("p3-t").innerText = d.p3T; document.getElementById("p3-d").innerText = d.p3D;
+            document.getElementById("p4-t").innerText = d.p4T; document.getElementById("p4-d").innerText = d.p4D;
+            document.getElementById("p5-t").innerText = d.p5T; document.getElementById("p5-d").innerText = d.p5D;
+            document.getElementById("p6-t").innerText = d.p6T; document.getElementById("p6-d").innerText = d.p6D;
+            
+            document.getElementById("sched-main-title").innerText = d.schedMainTitle;
+            document.getElementById("shift1-title").innerText = d.shift1Title;
+            document.getElementById("shift2-title").innerText = d.shift2Title;
+            document.getElementById("th1-u").innerText = d.thU; document.getElementById("th1-v").innerText = d.thV;
+            document.getElementById("th2-u").innerText = d.thU; document.getElementById("th2-v").innerText = d.thV;
+            
+            document.getElementById("form-title").innerText = d.formTitle;
+            document.getElementById("lbl-name").innerText = d.lblName;
+            document.getElementById("name").placeholder = d.phName;
+            document.getElementById("lbl-phone").innerText = d.lblPhone;
+            document.getElementById("phone").placeholder = d.phPhone;
+            document.getElementById("lbl-msg").innerText = d.lblMsg;
+            document.getElementById("message").placeholder = d.phMsg;
+            document.getElementById("btn-submit").innerText = d.btnSubmit;
+            
+            document.getElementById("form-subject").value = d.subject;
+            document.getElementById("main-form").setAttribute("onsubmit", `alert('${d.alertMsg}');`);
+            
+            document.getElementById("foot-desc").innerText = d.footDesc;
+            document.getElementById("foot-cont-title").innerText = d.footContTitle;
+            document.getElementById("foot-addr").nextSibling.textContent = " " + d.city;
+            document.getElementById("foot-addr").innerText = d.footAddr;
+            document.getElementById("foot-phone").innerText = d.footPhone;
+
+            renderSchedules(lang);
+        }
+
+        renderSchedules("ru");
+        changeLang("ru");
+    </script>
+</body>
+</html>
